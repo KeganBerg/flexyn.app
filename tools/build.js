@@ -28,6 +28,14 @@ const OUT = path.join(DIST, 'index.html');
 
 const src = fs.readFileSync(SRC, 'utf8');
 
+/* og:image has to be an ABSOLUTE url — scrapers do not resolve relative ones.
+   Hardcoding https://flexyn.app breaks every preview until the domain is
+   actually pointed at Netlify: share the .netlify.app link before then and
+   the scraper fetches an image from a host that is still on a parking page.
+   Netlify sets URL to the site's primary domain at build time, so this
+   follows the site from *.netlify.app to flexyn.app on its own. */
+const SITE = (process.env.URL || 'https://flexyn.app').replace(/\/$/, '');
+
 function cut(re, what) {
   const m = src.match(re);
   if (!m) {
@@ -152,22 +160,22 @@ const page = `<!doctype html>
 <title>Flexyn — Soon</title>
 <meta name="description" content="Flexyn. Coming soon.">
 <meta name="theme-color" content="#070a10">
-<link rel="canonical" href="https://flexyn.app/">
+<link rel="canonical" href="${SITE}/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://flexyn.app/">
+<meta property="og:url" content="${SITE}/">
 <meta property="og:title" content="Flexyn">
 <meta property="og:description" content="Soon.">
-<meta property="og:image" content="https://flexyn.app/assets/og.jpg">
+<meta property="og:image" content="${SITE}/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flexyn">
 <meta name="twitter:description" content="Soon.">
-<meta name="twitter:image" content="https://flexyn.app/assets/og.jpg">
+<meta name="twitter:image" content="${SITE}/assets/og.jpg">
 
 <style>
   /* GENERATED FILE — edit tools/teaser.html or tools/build.js, then run
