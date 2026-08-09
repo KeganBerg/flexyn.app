@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flexyn-landing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "const h=require('http'),f=require('fs'),p=require('path'),R=p.join(process.cwd(),'dist'),T={'.html':'text/html','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg'};h.createServer((q,s)=>{let x=p.join(R,q.url==='/'?'index.html':q.url);f.readFile(x,(e,d)=>e?s.writeHead(404).end():s.writeHead(200,{'Content-Type':T[p.extname(x)]||'application/octet-stream'}).end(d))}).listen(4321)"],
+      "port": 4321
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Build output — regenerate with `node tools/build.js`.
+dist/
+
+# Scratch frames written by the local preview's upload sink.
+assets/_*
+
+node_modules/
+.netlify/
+.DS_Store
+*.log
+.claude/settings.local.json

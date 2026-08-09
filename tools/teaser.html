@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flexyn — Soon</title>
+<style>
+  /* Leckerli One — the "Flexyn" wordmark face. The app pulls this from the
+     Google Fonts CDN (index.html); embedded here as base64 so the teaser is
+     one self-contained file and renders identically offline. SIL OFL 1.1. */
+  @font-face {
+    font-family: 'Leckerli One';
+    font-style: normal; font-weight: 400; font-display: block;
+    src: url(data:font/woff2;base64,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) format('woff2');
+  }
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #08090b;
+    font: 13px/1.45 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: #b9bfc7;
+  }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #frame { position: relative; line-height: 0; }
+  canvas#c { display: block; max-width: 100%; max-height: 100vh; box-shadow: 0 0 0 1px #1b1e24; }
+  #safe { position: absolute; inset: 0; pointer-events: none; }
+  #safe .band { position: absolute; left: 0; right: 0; background: rgba(226,60,60,.16); }
+  #safebox { position: absolute; top: 13%; bottom: 20%; left: 6%; right: 15%;
+             border: 1px dashed rgba(120,220,160,.55); }
+
+  /* Measurement rig. The splash reveals the flame by stroke-dashing a mask
+     path, which needs that path's true length — and the sparkles rotate
+     about their own bbox centre (transform-box: fill-box). Canvas exposes
+     neither, so a hidden SVG does the geometry and the canvas does the
+     drawing. */
+  #rig { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* Panel is never captured — captureStream() reads the canvas alone. */
+  #panel {
+    position: fixed; top: 14px; left: 14px; z-index: 10;
+    background: rgba(14,16,20,.92);
+    border: 1px solid #23272e; border-radius: 12px;
+    padding: 12px 14px; width: 226px;
+    backdrop-filter: blur(8px);
+  }
+  #panel.hidden { opacity: 0; pointer-events: none; }
+  #panel h1 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+              color: #6f7680; margin: 0 0 10px; font-weight: 600; }
+  .row { display: flex; gap: 6px; margin-bottom: 8px; }
+  .row.stack { flex-direction: column; gap: 4px; }
+  label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #6f7680; }
+  button {
+    flex: 1; font: inherit; font-size: 12px;
+    background: #191d23; color: #cfd5dd;
+    border: 1px solid #2a2f37; border-radius: 8px;
+    padding: 6px 8px; cursor: pointer;
+  }
+  button:hover { background: #21262e; }
+  button.on { background: #3a2a14; border-color: #7c4a12; color: #f0b46a; }
+  button.rec { background: #3a1414; border-color: #7c1212; color: #f08a8a; }
+  input[type=range] { width: 100%; accent-color: #f2700d; }
+  .val { font-variant-numeric: tabular-nums; color: #cfd5dd; }
+  #status { font-size: 11px; color: #6f7680; margin-top: 8px; min-height: 15px; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="frame">
+    <canvas id="c"></canvas>
+    <!-- Where Reels / TikTok / Stories chrome sits. A DOM overlay rather
+         than canvas paint, so it can never end up inside a recording. -->
+    <div id="safe" hidden>
+      <div class="band" style="top:0;height:13%"></div>
+      <div class="band" style="bottom:0;height:20%"></div>
+      <div class="band" style="top:13%;bottom:20%;right:0;width:15%"></div>
+      <div id="safebox"></div>
+    </div>
+  </div>
+</div>
+
+<svg id="rig" viewBox="24 10 52 66">
+  <path id="rigMask"  d=""></path>
+  <path id="rigFlame" d=""></path>
+  <path id="rigSp1"   d=""></path>
+  <path id="rigSp2"   d=""></path>
+</svg>
+
+<div id="panel">
+  <h1>Flexyn · Soon</h1>
+
+  <div class="row" id="aspect">
+    <button data-w="1080" data-h="1920" class="on">9:16 full</button>
+    <button data-w="1080" data-h="1350">4:5 feed</button>
+    <button data-w="1920" data-h="1080">16:9 wide</button>
+  </div>
+
+  <div class="row stack">
+    <label>Clip length <span class="val" id="durVal">4</span>s</label>
+    <input type="range" id="dur" min="3" max="30" step="0.5" value="4">
+  </div>
+
+  <div class="row stack">
+    <label>Draw + burst <span class="val" id="animVal">1600</span>ms</label>
+    <input type="range" id="anim" min="800" max="4000" step="100" value="1600">
+  </div>
+
+  <div class="row stack">
+    <label>Hold before draw <span class="val" id="delVal">600</span>ms</label>
+    <input type="range" id="del" min="0" max="3000" step="100" value="600">
+  </div>
+
+  <div class="row">
+    <button id="replay">Replay</button>
+    <button id="guides">Safe area</button>
+  </div>
+  <div class="row"><button id="rec">Record .mp4</button></div>
+  <div class="row">
+    <button id="png">Still .png</button>
+    <button id="hide">Hide UI</button>
+  </div>
+
+  <div id="status">R = replay · G = safe area · H = hide UI</div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Flexyn "Soon" teaser
+ *
+ * Idea from Installation 01's "Sooner": a small mark on a dark starfield,
+ * held deadpan. The mark itself is the app's own opener — the draw-in,
+ * the 1 → 1.035 → 1 burst, the sparkles and the specular sweep are ported
+ * frame-for-frame from src/components/SplashScreen.jsx so the teaser and
+ * the first second of the app are visibly the same animation.
+ *
+ * The port is to canvas rather than to the splash's DOM/CSS for one
+ * reason: canvas.captureStream() gives an exact-length video file with no
+ * screen recorder in the loop. Every timing constant below is the same
+ * percentage of the same duration as the CSS keyframe it came from.
+ * ------------------------------------------------------------------ */
+
+const P = {
+ "FLAME_D": "M 68.1 25.86 C 69.42 25.16 72.72 25.76 73.7 25.8 C 74.69 25.84 73.96 23.66 74.01 26.09 C 74.06 28.51 74.06 37.66 74.01 40.36 C 73.96 43.07 73.95 41.35 73.69 42.32 C 73.43 43.29 72.87 45.12 72.45 46.16 C 72.04 47.2 71.9 47.49 71.2 48.55 C 70.5 49.61 69.45 51.29 68.24 52.54 C 67.03 53.79 65.5 55.06 63.95 56.05 C 62.39 57.03 60.52 57.9 58.92 58.45 C 57.32 59 56.59 59.19 54.34 59.35 C 52.1 59.51 47.23 59.36 45.43 59.42 C 43.62 59.48 44.41 59.45 43.52 59.69 C 42.63 59.93 41.18 60.33 40.09 60.87 C 39 61.4 37.95 62.02 36.97 62.9 C 35.98 63.78 34.92 65 34.19 66.16 C 33.46 67.32 32.91 68.68 32.57 69.86 C 32.22 71.03 33.27 72.64 32.13 73.2 C 30.99 73.76 26.75 73.86 25.72 73.2 C 24.69 72.53 25.8 70.27 25.94 69.2 C 26.08 68.14 26.19 67.75 26.56 66.81 C 26.92 65.87 27.36 64.73 28.13 63.55 C 28.89 62.37 30.03 60.9 31.17 59.71 C 32.32 58.52 33.97 57.17 34.98 56.41 C 36 55.65 36.2 55.61 37.27 55.14 C 38.34 54.68 40.05 53.98 41.39 53.63 C 42.72 53.28 43.19 53.15 45.27 53.04 C 47.36 52.93 51.51 53.27 53.89 52.97 C 56.26 52.67 58.21 51.78 59.53 51.23 C 60.85 50.69 60.98 50.45 61.81 49.71 C 62.65 48.97 63.75 47.85 64.51 46.81 C 65.28 45.77 65.95 44.58 66.42 43.48 C 66.89 42.38 67.2 41.46 67.32 40.22 C 67.44 38.98 68.01 36.15 67.14 36.04 C 66.27 35.92 63.65 38.68 62.12 39.52 C 60.58 40.36 59.17 40.72 57.93 41.08 C 56.68 41.43 56.62 41.57 54.65 41.67 C 52.68 41.77 48.29 41.51 46.11 41.67 C 43.94 41.82 43.01 42.08 41.62 42.61 C 40.22 43.13 38.74 44.1 37.73 44.81 C 36.72 45.53 36.25 46.02 35.55 46.88 C 34.85 47.75 34.02 48.98 33.54 50 C 33.06 51.02 33.39 52.17 32.68 53.03 C 31.97 53.89 30.43 54.33 29.27 55.17 C 28.11 56 26.33 58.26 25.72 58.06 C 25.11 57.87 25.52 55.23 25.61 53.99 C 25.7 52.74 25.83 51.88 26.25 50.58 C 26.67 49.28 27.39 47.49 28.13 46.16 C 28.86 44.83 29.4 43.91 30.66 42.61 C 31.92 41.31 34.48 39.28 35.67 38.37 C 36.86 37.47 36.86 37.59 37.8 37.19 C 38.74 36.79 40.22 36.28 41.31 35.97 C 42.4 35.67 42.02 35.51 44.36 35.36 C 46.7 35.21 52.6 35.38 55.34 35.07 C 58.07 34.77 59.45 34.01 60.75 33.54 C 62.04 33.07 62.27 32.83 63.11 32.24 C 63.95 31.65 64.95 31.06 65.78 30 C 66.61 28.94 66.78 26.56 68.1 25.86 Z",
+ "MASK_D": "M 22.4 53.6 C 24.0 54.3 25.6 55.1 26.63 55.73 C 26.74 55.55 27.05 55.00 27.26 54.63 C 27.47 54.27 27.59 54.09 27.89 53.52 C 28.20 52.96 28.67 52.00 29.10 51.25 C 29.53 50.50 29.98 49.75 30.46 49.02 C 30.94 48.29 31.45 47.56 31.98 46.86 C 32.52 46.16 33.07 45.46 33.67 44.80 C 34.28 44.15 34.91 43.52 35.60 42.95 C 36.28 42.38 37.01 41.84 37.78 41.38 C 38.54 40.93 39.35 40.53 40.18 40.20 C 41.01 39.86 41.87 39.60 42.74 39.37 C 43.61 39.14 44.51 38.97 45.42 38.83 C 46.32 38.69 47.25 38.61 48.18 38.54 C 49.11 38.46 50.06 38.44 50.99 38.36 C 51.92 38.28 52.85 38.20 53.76 38.07 C 54.66 37.94 55.57 37.79 56.45 37.59 C 57.32 37.39 58.20 37.16 59.02 36.84 C 59.85 36.53 60.63 36.13 61.40 35.73 C 62.17 35.32 62.90 34.82 63.64 34.41 C 64.39 33.99 65.18 33.49 65.85 33.21 C 66.52 32.93 67.14 32.75 67.66 32.73 C 68.18 32.71 68.62 32.82 68.98 33.10 C 69.35 33.38 69.65 33.83 69.85 34.39 C 70.06 34.95 70.19 35.69 70.20 36.47 C 70.21 37.26 70.06 38.23 69.90 39.11 C 69.75 39.98 69.52 40.88 69.27 41.73 C 69.01 42.58 68.72 43.41 68.37 44.20 C 68.02 45.00 67.64 45.77 67.19 46.50 C 66.75 47.23 66.25 47.92 65.70 48.58 C 65.16 49.23 64.56 49.85 63.93 50.41 C 63.29 50.97 62.61 51.49 61.89 51.96 C 61.18 52.44 60.42 52.86 59.63 53.24 C 58.85 53.62 58.03 53.95 57.20 54.25 C 56.36 54.55 55.50 54.80 54.63 55.04 C 53.77 55.27 52.88 55.46 51.98 55.64 C 51.09 55.82 50.19 55.97 49.29 56.13 C 48.38 56.29 47.47 56.42 46.57 56.58 C 45.67 56.74 44.77 56.90 43.89 57.10 C 43.01 57.31 42.13 57.52 41.27 57.80 C 40.42 58.07 39.58 58.38 38.77 58.75 C 37.97 59.13 37.19 59.56 36.45 60.05 C 35.71 60.54 35.00 61.09 34.35 61.69 C 33.70 62.28 33.09 62.94 32.56 63.64 C 32.03 64.34 31.61 65.15 31.15 65.87 C 30.69 66.60 30.25 67.31 29.81 67.99 C 29.36 68.67 28.80 69.44 28.49 69.94 C 28.18 70.45 28.13 70.68 27.95 71.02 C 27.76 71.36 27.47 71.82 27.38 71.98",
+ "SPARKLE_D": "M 67 15 C 67.42 18 67.7 18.3 71 19 C 67.7 19.7 67.42 20 67 23 C 66.58 20 66.3 19.7 63 19 C 66.3 18.3 66.58 18 67 15 Z",
+ "SPARKLE2_D": "M 61.5 21.4 C 61.66 22.9 61.9 23.1 63.7 23.5 C 61.9 23.9 61.66 24.1 61.5 25.6 C 61.34 24.1 61.1 23.9 59.3 23.5 C 61.1 23.1 61.34 22.9 61.5 21.4 Z"
+};
+
+/* Fire palette — SplashScreen.jsx C0–C3. */
+const C0 = '#FFD27A', C1 = '#FB9D38', C2 = '#F2700D', C3 = '#C2410C';
+
+/* Mark coordinate system: the splash's svg viewBox "24 10 52 66". */
+const VB = { x: 24, y: 10, w: 52, h: 66 };
+
+const cvs = document.getElementById('c');
+const ctx = cvs.getContext('2d', { alpha: false });
+
+let W = 1080, H = 1920;
+let skyA = null, skyB = null, vignette = null, wordMetrics = null;
+/* 4s is the locked clip length. The beat finishes at ~2.25s (draw 0.6→1.24,
+   ignite/burst ~1.5, SOON settled ~2.23), so the hold after it is ~1.75s —
+   long enough to land, short enough that a Reels loop doesn't feel dead. */
+let animMs = 1600, delayMs = 600, duration = 4;
+let startedAt = performance.now();
+
+/* ---------- easing ---------- */
+// CSS cubic-bezier(x1,y1,x2,y2), Newton with a bisection fallback for the
+// overshoot curve (.34,1.5,.5,1) where the derivative can approach zero.
+function cubicBezier(x1, y1, x2, y2) {
+  const A = (a, b) => 1 - 3 * b + 3 * a, B = (a, b) => 3 * b - 6 * a, C = a => 3 * a;
+  const calc = (t, a, b) => ((A(a, b) * t + B(a, b)) * t + C(a)) * t;
+  const slope = (t, a, b) => 3 * A(a, b) * t * t + 2 * B(a, b) * t + C(a);
+  return x => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) {
+      const d = slope(t, x1, x2);
+      if (Math.abs(d) < 1e-6) break;
+      const e = calc(t, x1, x2) - x;
+      if (Math.abs(e) < 1e-6) return calc(t, y1, y2);
+      t -= e / d;
+    }
+    let lo = 0, hi = 1; t = x;
+    for (let i = 0; i < 20; i++) {
+      const e = calc(t, x1, x2) - x;
+      if (Math.abs(e) < 1e-6) break;
+      if (e > 0) hi = t; else lo = t;
+      t = (lo + hi) / 2;
+    }
+    return calc(t, y1, y2);
+  };
+}
+const LIN     = x => x;
+const DRAW_E  = cubicBezier(.45, .05, .35, 1);   // flx-draw
+const POP_E   = cubicBezier(.34, 1.5, .5, 1);    // flx-settle overshoot
+const SPARK_E = cubicBezier(.22, 1, .36, 1);     // flx-sparkle in
+const SPARK_O = cubicBezier(.55, 0, .9, .7);     // flx-sparkle out
+const IGN_E   = cubicBezier(.4, 0, .2, 1);       // flx-glow ramp
+
+/* Walk CSS-style keyframe stops. Each stop's easing governs the interval
+   that STARTS at it, which is how animation-timing-function works inside
+   a @keyframes block. */
+function kf(p, stops) {
+  if (p <= stops[0][0]) return stops[0][1];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [p0, v0, e] = stops[i], [p1, v1] = stops[i + 1];
+    if (p <= p1) {
+      const u = p1 === p0 ? 1 : (p - p0) / (p1 - p0);
+      return v0 + (v1 - v0) * (e || LIN)(u);
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+
+/* Every keyframe track in the clip, hoisted. These are the splash's own
+   percentages; they are constants, and rebuilding the nested arrays inside
+   the render loop was pure garbage. */
+const KF_DRAW   = [[0, 1], [.02, 1, DRAW_E], [.40, 0], [1, 0]];              // flx-draw
+const KF_SETTLE = [[0, 1], [.54, 1, POP_E], [.57, 1.035], [.64, 1], [1, 1]]; // flx-settle
+const KF_SWEEPX = [[0, -42], [.50, -42], [.54, -42], [.58, 56], [.64, 104], [1, 104]];
+const KF_SWEEPA = [[0, 0], [.50, 0], [.54, .9], [.58, .95], [.64, 0], [1, 0]];
+const KF_SP1_O  = [[0, 0], [.57, 0, SPARK_E], [.66, 1, LIN], [.74, 1, SPARK_O], [.86, 0], [1, 0]];
+const KF_SP1_S  = [[0, .2], [.57, .2, SPARK_E], [.66, 1.05, LIN], [.74, 1, SPARK_O], [.86, .55], [1, .55]];
+const KF_SP1_R  = [[0, -18], [.57, -18, SPARK_E], [.66, 0, LIN], [.74, 4, SPARK_O], [.86, 10], [1, 10]];
+const KF_SP2_O  = [[0, 0], [.61, 0, SPARK_E], [.69, .95, SPARK_O], [.77, .85, SPARK_O], [.88, 0], [1, 0]];
+const KF_SP2_S  = [[0, .2], [.61, .2, SPARK_E], [.69, 1.02, SPARK_O], [.77, .95, SPARK_O], [.88, .5], [1, .5]];
+const KF_GLOW   = [[0, .12], [.38, .14, IGN_E], [.56, .55], [.70, .19], [1, .15]];
+const KF_SOON_W = [[0, 1], [.64, 1, DRAW_E], [.94, 0], [1, 0]];
+const KF_SOON_A = [[0, 0], [.64, 0, IGN_E], [1.02, 1]];
+
+/* ---------- geometry, measured off the hidden SVG ---------- */
+const rig = {
+  mask:  document.getElementById('rigMask'),
+  flame: document.getElementById('rigFlame'),
+  sp1:   document.getElementById('rigSp1'),
+  sp2:   document.getElementById('rigSp2')
+};
+rig.mask.setAttribute('d', P.MASK_D);
+rig.flame.setAttribute('d', P.FLAME_D);
+rig.sp1.setAttribute('d', P.SPARKLE_D);
+rig.sp2.setAttribute('d', P.SPARKLE2_D);
+
+const MASK_LEN  = rig.mask.getTotalLength();
+
+/* Everything below this line exists to keep the render loop from ALLOCATING.
+ * draw() only costs ~0.9ms, but the first cut of this file rebuilt the mark's
+ * offscreen buffer, four gradients, two dash arrays and two sparkle objects
+ * every frame — ~15 MB/s of garbage at 60fps. That never shows up as a slow
+ * frame; it shows up as a GC pause, and a pause is a FREEZE, not a slow frame.
+ * The exported clip had six byte-identical frames at t≈0.82–0.90s followed by
+ * a jump, right in the middle of the flame's draw-in. Reused buffers, cached
+ * gradients and hoisted literals are the whole fix. */
+const MASK_DASH = [MASK_LEN, MASK_LEN];
+const NO_DASH = [];
+const FLAME_BB  = rig.flame.getBBox();
+const SP1_BB    = rig.sp1.getBBox();
+const SP2_BB    = rig.sp2.getBBox();
+
+const flamePath = new Path2D(P.FLAME_D);
+const maskPath  = new Path2D(P.MASK_D);
+const sp1Path   = new Path2D(P.SPARKLE_D);
+const sp2Path   = new Path2D(P.SPARKLE2_D);
+
+/* Offscreen buffer: the reveal is "fill the flame, then keep only what the
+   growing mask stroke covers". destination-in does on canvas what
+   mask="url(#flxReveal)" does in the splash's SVG. */
+const buf = document.createElement('canvas');
+const bctx = buf.getContext('2d');
+let fireGrad = null;   // CTM-independent, so one instance serves every frame
+
+// Sparkle descriptors, built once and mutated in place. Two object literals
+// plus their keyframe arrays, sixty times a second, is not free.
+const SPARKLES = [
+  { path: null, bb: null, fill: '#FFF1CC', o: 0, s: 1, r: 0 },
+  { path: null, bb: null, fill: '#FFF6DE', o: 0, s: 1, r: 0 }
+];
+
+/* ---------- starfield ---------- */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+let stars = [];
+function buildStars() {
+  const rnd = mulberry32(0x5EED17);
+  const density = (W * H) / (1080 * 1920);
+  const scale = Math.sqrt(density);
+  stars = [];
+  for (let i = 0, n = Math.round(520 * density); i < n; i++) {
+    // A twelfth of the field are "shiners" — they get the glint sprite and a
+    // deep, fast pulse. The rest stay dust. Making them ALL twinkle turns the
+    // sky into static; the glisten only reads because most of it holds still.
+    const shine = rnd() < 0.085;
+    stars.push({
+      x: rnd() * W, y: rnd() * H,
+      r: (0.5 + Math.pow(rnd(), 3) * 2.1) * scale,
+      a: 0.14 + rnd() * 0.62,
+      // Shiners cycle in 1.8–3.9s so every one of them peaks at least once
+      // inside a 4s clip; dust drifts far slower.
+      tw: shine ? 1.6 + rnd() * 1.8 : 0.25 + rnd() * 0.9,
+      ph: rnd() * Math.PI * 2,
+      shine,
+      mag: (0.55 + rnd() * 0.95) * scale
+    });
+  }
+}
+
+/* The glint, pre-rendered once: a soft core plus a four-point diffraction
+   cross. Built as a sprite rather than composed per star per frame — fifty
+   live radial gradients a frame at 1080×1920 is real cost for a shape that
+   never changes, and scaling one bitmap looks identical. */
+let glint = null;
+function buildGlint() {
+  const S = 128, c = S / 2;
+  glint = document.createElement('canvas');
+  glint.width = glint.height = S;
+  const g = glint.getContext('2d');
+
+  const core = g.createRadialGradient(c, c, 0, c, c, S * 0.30);
+  core.addColorStop(0, 'rgba(255,255,255,1)');
+  core.addColorStop(.22, 'rgba(214,230,255,0.5)');
+  core.addColorStop(1, 'rgba(190,215,255,0)');
+  g.fillStyle = core;
+  g.fillRect(0, 0, S, S);
+
+  g.globalCompositeOperation = 'lighter';
+  const arm = S * 0.47, w = S * 0.028;
+  for (const rot of [0, Math.PI / 2]) {
+    g.save();
+    g.translate(c, c);
+    g.rotate(rot);
+    const lg = g.createLinearGradient(-arm, 0, arm, 0);
+    lg.addColorStop(0, 'rgba(255,255,255,0)');
+    lg.addColorStop(.5, 'rgba(255,255,255,0.85)');
+    lg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = lg;
+    g.beginPath();
+    g.moveTo(-arm, 0); g.lineTo(0, -w); g.lineTo(arm, 0); g.lineTo(0, w);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+}
+buildGlint();
+
+/* ---------- the mark ---------- */
+function drawMark(p, q, unit, cx, cy) {
+  /* Two clocks, both 0..1 progress through the splash timeline; the keyframe
+     percentages below are SplashScreen.jsx's, unchanged.
+
+     `p` is structural — how much of the mark exists. It runs once and stays.
+     `q` drives the flourishes over a mark that already exists: the burst, the
+     specular sweep, the sparkles. On a fixed-length export the two are the
+     same number and this reduces to the original single-clock behaviour. The
+     landing page pins `p` at 1 once the flame is drawn and re-runs `q` across
+     the ignite window before every glitch, so the mark RELIGHTS rather than
+     redrawing itself — replaying the draw-in on a loop would undo the one
+     thing the intro is for. */
+  const dash   = kf(p, KF_DRAW);
+  const settle = kf(q, KF_SETTLE);
+  const sweepX = kf(q, KF_SWEEPX);
+  const sweepA = kf(q, KF_SWEEPA);
+
+  const mw = VB.w * unit, mh = VB.h * unit;
+  const bw = Math.ceil(mw), bh = Math.ceil(mh);
+  // Assigning canvas.width allocates a fresh backing store AND clears it, so
+  // doing it unconditionally is a per-frame ~240 KB allocation. Only resize
+  // when the size actually changed; otherwise clear the one we have.
+  if (buf.width !== bw || buf.height !== bh) {
+    buf.width = bw; buf.height = bh;
+  } else {
+    bctx.setTransform(1, 0, 0, 1, 0, 0);
+    bctx.clearRect(0, 0, bw, bh);
+  }
+  bctx.globalCompositeOperation = 'source-over';
+  bctx.setTransform(unit, 0, 0, unit, -VB.x * unit, -VB.y * unit);
+
+  // Fire gradient: the splash defines it in userSpaceOnUse from y26 to y73.
+  // Gradient coordinates resolve against the CTM at paint time, so one cached
+  // instance is correct at any scale.
+  if (!fireGrad) {
+    fireGrad = bctx.createLinearGradient(0, 26, 0, 73);
+    fireGrad.addColorStop(0, C0); fireGrad.addColorStop(.30, C1);
+    fireGrad.addColorStop(.62, C2); fireGrad.addColorStop(1, C3);
+  }
+  bctx.fillStyle = fireGrad;
+  bctx.fill(flamePath);
+
+  // Reveal.
+  bctx.globalCompositeOperation = 'destination-in';
+  bctx.strokeStyle = '#fff';
+  bctx.lineWidth = 11;
+  bctx.lineCap = 'round';
+  bctx.lineJoin = 'round';
+  bctx.setLineDash(MASK_DASH);
+  bctx.lineDashOffset = dash * MASK_LEN;
+  bctx.stroke(maskPath);
+  bctx.setLineDash(NO_DASH);
+
+  // Specular sweep, clipped to the revealed silhouette.
+  if (sweepA > 0.001) {
+    bctx.globalCompositeOperation = 'source-atop';
+    bctx.save();
+    const sg = bctx.createLinearGradient(20 + sweepX / 2.8846, 0, 33 + sweepX / 2.8846, 0);
+    sg.addColorStop(0, 'rgba(255,255,255,0)');
+    sg.addColorStop(.5, 'rgba(255,255,255,.9)');
+    sg.addColorStop(1, 'rgba(255,255,255,0)');
+    bctx.globalAlpha = sweepA;
+    bctx.fillStyle = sg;
+    bctx.fillRect(20 + sweepX / 2.8846, 6, 13, 78);
+    bctx.restore();
+  }
+
+  // Composite onto the frame, scaled about the mark's centre by the burst.
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(settle, settle);
+  ctx.drawImage(buf, -mw / 2, -mh / 2, mw, mh);
+  ctx.restore();
+
+  // Sparkles. Each transforms about its own bbox centre (fill-box).
+  // Descriptors are the module-level SPARKLES objects, mutated rather than
+  // rebuilt — see the allocation note above getTotalLength().
+  SPARKLES[0].path = sp1Path; SPARKLES[0].bb = SP1_BB;
+  SPARKLES[0].o = kf(q, KF_SP1_O);
+  SPARKLES[0].s = kf(q, KF_SP1_S);
+  SPARKLES[0].r = kf(q, KF_SP1_R);
+  SPARKLES[1].path = sp2Path; SPARKLES[1].bb = SP2_BB;
+  SPARKLES[1].o = kf(q, KF_SP2_O);
+  SPARKLES[1].s = kf(q, KF_SP2_S);
+  SPARKLES[1].r = 0;
+  for (const sp of SPARKLES) {
+    if (sp.o <= 0.001) continue;
+    const bx = sp.bb.x + sp.bb.width / 2, by = sp.bb.y + sp.bb.height / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(settle, settle);
+    ctx.translate(-mw / 2, -mh / 2);
+    ctx.scale(unit, unit);
+    ctx.translate(-VB.x, -VB.y);
+    ctx.translate(bx, by);
+    ctx.rotate(sp.r * Math.PI / 180);
+    ctx.scale(sp.s, sp.s);
+    ctx.translate(-bx, -by);
+    ctx.globalAlpha = sp.o;
+    ctx.fillStyle = sp.fill;
+    ctx.fill(sp.path);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- glitch ----------
+ * Modelled on the reference's burst at ~33.2–33.9s, which is the thing worth
+ * copying: it is not a sustained effect, it is a handful of one-to-three-frame
+ * HITS with clean frames between them. That stutter is what makes it read as
+ * signal loss rather than as a filter. Three shapes appear there — a
+ * horizontal tape smear, an olive-tinted scanline frame, and a near-black
+ * block dropout — and it snaps back to a clean frame with no recovery ramp.
+ *
+ * Seeded off quantised time, not Math.random, so two takes of the same clip
+ * corrupt identically and can be intercut.
+ */
+const GLITCH_AFTER = 150;   // ms after the mark settles
+const GLITCH_LEN   = 460;   // ms from first hit to last
+/* 0 = fire once and never again (fixed-length exports). Anything else is the
+   burst-to-burst period in ms, used by the landing page's endless hold. */
+let glitchPeriod = 0;
+
+/* Where a re-ignite re-enters the splash timeline. KF_GLOW starts its ramp at
+   .38 and the last sparkle is gone by .88, so running the flourish clock from
+   here to 1 replays ignite → sweep → burst → sparkles and lands back exactly
+   on settled. Every track is already at its settled value at .38, so the
+   re-entry is seamless — nothing jumps on the frame the pulse starts.
+   At animMs = 1600 this runs 992ms, which with PULSE_LEAD and GLITCH_LEN
+   needs ~2.1s of the period; below that the pulse would collide with the
+   burst it is meant to precede. */
+const PULSE_FROM = 0.38;
+
+/* Quiet beat between the pulse ending and the burst starting.
+   This was GLITCH_AFTER (150ms), borrowed from the intro's ignite→glitch
+   spacing, and it read as one continuous event: the sparkles were still
+   fading as the frame tore. The intro can be that tight because the draw-in
+   leads into it, but in the loop these are the only two things that happen
+   and they need to land as two. The sparkle track is done by .88 rather than
+   1, so the gap the eye actually sees is ~190ms longer than this number. */
+const PULSE_LEAD = 650;
+
+/* The ignite bloom: the warm disc that swells behind the mark as it lights,
+   KF_GLOW ramping .14 → .55 → .19. It is part of the beat in a 4s export and
+   the shipped MP4s have it, so it stays on by default. The landing page turns
+   it off — on a page that holds the mark indefinitely the swell reads as an
+   orange disc switching on behind the logo rather than as the mark igniting.
+   Off does not mean gone: the glow pins to KF_GLOW's settled tail, which is
+   the faint warmth that keeps the mark from looking pasted onto the sky. */
+let igniteBloom = true;
+
+// [start, end, style] as fractions of GLITCH_LEN. The gaps are the point.
+const HITS = [
+  [0.00, 0.085, 'slice'],
+  [0.16, 0.205, 'slice'],
+  [0.30, 0.420, 'tint'],
+  [0.50, 0.550, 'drop'],
+  [0.63, 0.740, 'slice'],
+  [0.88, 0.940, 'tint']
+];
+
+const fxCvs = document.createElement('canvas'), fxCtx = fxCvs.getContext('2d');
+const tnCvs = document.createElement('canvas'), tnCtx = tnCvs.getContext('2d');
+
+// One channel of `src`, via multiply against a pure primary.
+function tinted(src, colour) {
+  if (tnCvs.width !== W || tnCvs.height !== H) { tnCvs.width = W; tnCvs.height = H; }
+  tnCtx.globalCompositeOperation = 'source-over';
+  tnCtx.clearRect(0, 0, W, H);
+  tnCtx.drawImage(src, 0, 0);
+  tnCtx.globalCompositeOperation = 'multiply';
+  tnCtx.fillStyle = colour;
+  tnCtx.fillRect(0, 0, W, H);
+  return tnCvs;
+}
+
+function applyGlitch(style, seed) {
+  const rnd = mulberry32(seed);
+  if (fxCvs.width !== W || fxCvs.height !== H) { fxCvs.width = W; fxCvs.height = H; }
+  fxCtx.clearRect(0, 0, W, H);
+  fxCtx.drawImage(cvs, 0, 0);
+
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+  if (style === 'drop') {
+    // Signal gone: black, with a few surviving vertical bars.
+    ctx.fillStyle = '#04060a';
+    ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 7; i++) {
+      const bw = W * (0.025 + rnd() * 0.11), bx = rnd() * W;
+      ctx.globalAlpha = 0.22 + rnd() * 0.55;
+      ctx.drawImage(fxCvs, bx, 0, bw, H, bx + (rnd() - 0.5) * W * 0.06, 0, bw, H);
+    }
+    ctx.globalAlpha = 1;
+  } else {
+    // Tape smear: rebuild the frame from horizontal bands, shoved sideways,
+    // a few of them sampling the wrong row entirely.
+    ctx.fillStyle = '#05070c';
+    ctx.fillRect(0, 0, W, H);
+    let y = 0;
+    while (y < H) {
+      const bh = Math.max(2, H * (0.006 + Math.pow(rnd(), 2) * 0.075));
+      const shove = rnd() < 0.45 ? (rnd() - 0.5) * W * 0.34 : 0;
+      const srcY = rnd() < 0.12
+        ? Math.min(H - bh, Math.max(0, y + (rnd() - 0.5) * H * 0.12))
+        : y;
+      ctx.drawImage(fxCvs, 0, srcY, W, bh, shove, y, W, bh);
+      y += bh;
+    }
+
+    // Green/magenta fringing — the split is the loudest thing in the
+    // reference's own glitched logo.
+    const off = W * (0.004 + rnd() * 0.010);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.5;
+    ctx.drawImage(tinted(fxCvs, '#00ff55'), -off, 0);
+    ctx.drawImage(tinted(fxCvs, '#ff0099'), off, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+
+    if (style === 'tint') {
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.fillStyle = 'rgba(156,126,42,0.55)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  // Scanlines over everything, including the dropout.
+  ctx.globalAlpha = 0.30;
+  ctx.fillStyle = '#000';
+  const step = Math.max(3, Math.round(H / 480));
+  for (let sy = 0; sy < H; sy += step * 2) ctx.fillRect(0, sy, W, step);
+  ctx.globalAlpha = 1;
+
+  ctx.restore();
+}
+
+/* ---------- frame ---------- */
+function draw(elapsedMs) {
+  const short = Math.min(W, H);
+  const p = Math.min(1, Math.max(0, (elapsedMs - delayMs) / animMs));
+  const secs = elapsedMs / 1000;
+
+  /* The flourish clock — see drawMark(). On a fixed-length export (period 0)
+     it is just p and nothing below applies. On the landing page it holds at 1
+     through the quiet stretch and re-runs the ignite window so the pulse ENDS
+     PULSE_LEAD before the next burst begins. At a 3s period that lays the
+     cycle out as: burst, ~0.9s dark hold, ~1s shimmer, ~0.65s quiet, burst. */
+  let q = p;
+  const sinceSettle = elapsedMs - (delayMs + animMs) - GLITCH_AFTER;
+  if (glitchPeriod > 0 && sinceSettle >= 0) {
+    const pulseMs = (1 - PULSE_FROM) * animMs;
+    const ct = sinceSettle % glitchPeriod;         // 0 at each burst
+    const into = ct - (glitchPeriod - PULSE_LEAD - pulseMs);
+    q = (into >= 0 && into <= pulseMs)
+      ? PULSE_FROM + (1 - PULSE_FROM) * (into / pulseMs)
+      : 1;
+  }
+
+  // Sky.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#070a10';
+  ctx.fillRect(0, 0, W, H);
+
+  // Sky pools and the vignette depend only on W/H, so they are built once per
+  // resize in cacheFrameGradients() rather than three times a frame.
+  ctx.fillStyle = skyA; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = skyB; ctx.fillRect(0, 0, W, H);
+
+  for (const s of stars) {
+    if (s.shine) {
+      /* Raised to a power so the pulse spends most of its cycle dim and
+         spikes briefly — a sine on its own throbs, which reads as a
+         breathing light rather than a star catching. */
+      const pulse = Math.pow(0.5 + 0.5 * Math.sin(secs * s.tw + s.ph), 3.2);
+      const size = s.mag * (9 + 22 * pulse);
+      ctx.globalAlpha = Math.min(1, s.a * (0.34 + 1.15 * pulse));
+      ctx.drawImage(glint, s.x - size / 2, s.y - size / 2, size, size);
+    } else {
+      ctx.globalAlpha = s.a * (0.66 + 0.34 * Math.sin(secs * s.tw + s.ph));
+      ctx.fillStyle = '#dfe7f2';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  /* Composition — mark, wordmark, "SOON", centred on the frame as one
+     block. Laid out against the flame's real ink bounds rather than its
+     viewBox: the viewBox carries dead space above the mark (the sparkles
+     live up there) and centring on it pushes the whole stack visibly low. */
+  /* Sized for a PHONE, not a monitor. A 1080-wide frame lands on a ~390pt
+     screen, so everything here is ~2.8× smaller in the hand than it looks
+     on this canvas.
+
+     Scaled 1.45× from the first mobile pass so the lockup commands the
+     screen rather than floating in it: the group now runs ~35% of frame
+     height on 9:16 (~50% on 4:5), against 24% before. Height is the only
+     real constraint — at this size the widest element, the wordmark, still
+     has ~1.9× of width headroom inside the safe box, which is asymmetric
+     because the action rail eats the right 15%. */
+  /* The two ratios below are tuned for a frame held in the hand, where the
+     short side IS the width and the lockup has to fight a 390pt screen. A
+     16:9 cut inverts that: the short side is now the height, so the same
+     ratios blow the group up to ~63% of frame height — a title card shouting
+     at someone sitting three feet back from a monitor. The wide cut is also
+     the only one that never competes with platform chrome, so it can afford
+     the air. Pulling it to 0.58 lands the group at ~35% of frame height,
+     which reads at desktop distance the way 35% reads in the hand.
+
+     Ramped rather than switched. A hard `W > H ? .58 : 1` is fine for fixed
+     exports, but the landing page runs this against a live viewport, and
+     there a switch pops the lockup 42% the moment someone drags a window
+     through square.
+
+     The ramp runs 4:5 → 1.2 and pins flat outside that. Both endpoints are
+     deliberate. It starts at 0.8 because that is the 4:5 export's aspect, so
+     every documented portrait format — 9:16 and 4:5 — keeps LOCK at exactly
+     1 and renders byte-for-byte as before. It FINISHES at 1.2, well before
+     16:9, because the sizing keys off the short side and in landscape the
+     short side is the height: anything still ramping at 4:3 or 16:10 leaves
+     the group at 52% and 43% of frame height, which is the same "shouting at
+     a monitor" problem in a narrower window. Past 1.2 every landscape aspect
+     wants the same answer, and 0.58 of the short-side ratio is it — ~36% of
+     frame height whether the window is 4:3 or ultrawide. */
+  const t      = Math.min(1, Math.max(0, (W / H - 0.8) / 0.4));
+  const LOCK   = 1 - 0.42 * (t * t * (3 - 2 * t));   // smoothstep: no kink at either end
+  const inkH   = short * 0.276 * LOCK;
+  const unit   = inkH / FLAME_BB.height;
+  const markH  = VB.h * unit;
+  const inkOff = ((FLAME_BB.y + FLAME_BB.height / 2) - (VB.y + VB.h / 2)) * unit;
+
+  const wordSize = inkH * 0.46;
+  const fs       = short * 0.058 * LOCK;
+  const gapA     = inkH * 0.26;   // mark → wordmark
+  const gapB     = inkH * 0.34;   // wordmark → SOON
+
+  const cx = W / 2;
+  // Metrics for a script face are not cheap and depend only on wordSize.
+  if (!wordMetrics || wordMetrics.size !== wordSize) {
+    ctx.font = `400 ${wordSize}px "Leckerli One", cursive`;
+    const m0 = ctx.measureText('Flexyn');
+    wordMetrics = {
+      size: wordSize, width: m0.width,
+      asc: m0.actualBoundingBoxAscent,
+      h: m0.actualBoundingBoxAscent + m0.actualBoundingBoxDescent
+    };
+  }
+  const wAsc  = wordMetrics.asc;
+  const wordH = wordMetrics.h;
+
+  const groupH = inkH + gapA + wordH + gapB + fs;
+  const top    = H / 2 - groupH / 2;
+  const markCy = top + inkH / 2 - inkOff;
+  const wordBaseline = top + inkH + gapA + wAsc;
+  const textY  = top + inkH + gapA + wordH + gapB + fs / 2;
+
+  /* Warm bloom behind the mark, on the splash's flx-glow curve — with the
+     TAIL pulled down (.34/.30 → .19/.15). The splash burns that glow onto
+     warm slate where it disappears into the backdrop; on near-black it
+     survives as an orange smudge around the mark for the whole rest of the
+     clip. The ignite peak is untouched, so the flare still lands. */
+  /* On `p` rather than the flourish clock, so the bloom never re-swells on a
+     loop, and pinned outright when igniteBloom is off — see that flag. With
+     it off the mark's re-light is carried by the specular sweep, the burst
+     and the sparkles alone, which is the shimmer without the disc. */
+  const glow = (igniteBloom ? kf(p, KF_GLOW) : kf(1, KF_GLOW)) * 0.62
+             * (0.94 + 0.06 * Math.sin(secs * 1.05));   // slow idle breath
+  const gcy = markCy + inkOff;
+  // The bloom's alpha changes every frame, so this one gradient genuinely has
+  // to be rebuilt — it's the only one left in the loop.
+  const bloom = ctx.createRadialGradient(cx, gcy, 0, cx, gcy, markH * 1.15);
+  bloom.addColorStop(0, `rgba(249,150,54,${(glow * 0.5).toFixed(3)})`);
+  bloom.addColorStop(.62, 'rgba(249,120,30,0)');
+  bloom.addColorStop(1, 'rgba(249,120,30,0)');
+  ctx.fillStyle = bloom;
+  ctx.fillRect(cx - markH * 1.3, gcy - markH * 1.3, markH * 2.6, markH * 2.6);
+
+  drawMark(p, q, unit, cx, markCy);
+
+  /* "Flexyn" writes on L→R alongside the flame, on the same flx-draw
+     timing — that pairing is straight out of the splash, where the
+     wordmark's reveal mask and the mark's share one keyframe set. */
+  const drawWipe = 1 - kf(p, KF_DRAW);
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `400 ${wordSize}px "Leckerli One", cursive`;
+  const wHalf = wordMetrics.width / 2 + wordSize * 0.2;
+  ctx.beginPath();
+  ctx.rect(cx - wHalf, wordBaseline - wordSize * 1.6, wHalf * 2 * drawWipe, wordSize * 2.6);
+  ctx.clip();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText('Flexyn', cx, wordBaseline);
+  ctx.restore();
+
+  /* "SOON" arrives AFTER the burst rather than with the draw. With three
+     elements revealing at once the beat gets muddy; holding it back makes
+     the mark ignite first and the word land as the punchline. It wipes AND
+     fades — the fade runs a touch longer than the wipe so the word settles
+     in rather than snapping on at the end of the reveal. */
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '200 ' + fs + 'px "Helvetica Neue", Helvetica, Inter, Arial, sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = (fs * 0.30).toFixed(2) + 'px';
+  const m = ctx.measureText('SOON');
+  const halfW = m.width / 2 + fs * 0.6;
+  const soonWipe  = 1 - kf(p, KF_SOON_W);
+  const soonAlpha = kf(p, KF_SOON_A);
+  ctx.beginPath();
+  ctx.rect(cx - halfW, textY - fs, halfW * 2 * soonWipe, fs * 2);
+  ctx.clip();
+  // Letter-spacing pads the right of the final glyph; nudge back half a
+  // space so the word reads centred under the mark.
+  const sp = ('letterSpacing' in ctx) ? fs * 0.15 : 0;
+  ctx.globalAlpha = Math.min(1, soonAlpha);
+  ctx.fillStyle = 'rgba(232,236,242,0.94)';
+  ctx.shadowColor = 'rgba(150,180,220,0.28)';
+  ctx.shadowBlur = fs * 0.5;
+  ctx.fillText('SOON', cx + sp, textY);
+  ctx.restore();
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+  // Vignette last.
+  ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);
+
+  /* Glitch, over the finished frame — it corrupts the whole picture,
+     vignette included, the way a broken signal would. Only fires once the
+     mark has fully settled; glitching mid-reveal just reads as a bug. */
+  let gt = elapsedMs - (delayMs + animMs) - GLITCH_AFTER;
+  /* One-shot at glitchPeriod = 0, which is what a fixed-length export wants.
+     The landing page holds the settled mark indefinitely and sets a period,
+     and from there the burst re-fires on that cadence forever. */
+  let cycle = 0;
+  if (glitchPeriod > 0 && gt >= 0) {
+    cycle = Math.floor(gt / glitchPeriod);
+    gt = gt % glitchPeriod;
+  }
+  if (gt >= 0 && gt <= GLITCH_LEN) {
+    const u = gt / GLITCH_LEN;
+    const hit = HITS.find(([a, b]) => u >= a && u <= b);
+    // 33ms buckets: consecutive frames corrupt differently, but the same
+    // moment of the clip corrupts the same way on every take. The cycle index
+    // rides along so repeat bursts corrupt differently each time — identical
+    // corruption on a 3s loop reads as a looping GIF, not as signal loss.
+    if (hit) applyGlitch(hit[2], (0x9E3779B9 ^ Math.floor(gt / 33)) + cycle * 0x85EBCA6B | 0);
+  }
+}
+
+function frame() {
+  draw(performance.now() - startedAt);
+  requestAnimationFrame(frame);
+}
+
+function cacheFrameGradients() {
+  const short = Math.min(W, H);
+  skyA = ctx.createRadialGradient(W * .30, H * .26, 0, W * .30, H * .26, short * 1.05);
+  skyA.addColorStop(0, 'rgba(38,58,86,0.32)'); skyA.addColorStop(1, 'rgba(38,58,86,0)');
+  skyB = ctx.createRadialGradient(W * .76, H * .74, 0, W * .76, H * .74, short * .85);
+  skyB.addColorStop(0, 'rgba(26,40,62,0.28)'); skyB.addColorStop(1, 'rgba(26,40,62,0)');
+  vignette = ctx.createRadialGradient(W / 2, H / 2, short * .32, W / 2, H / 2, short * .92);
+  vignette.addColorStop(0, 'rgba(0,0,0,0)'); vignette.addColorStop(1, 'rgba(0,0,0,0.52)');
+  wordMetrics = null;
+}
+
+function setSize(w, h) {
+  W = w; H = h; cvs.width = w; cvs.height = h;
+  buildStars();
+  cacheFrameGradients();
+}
+
+/* Touch every lazily-built resource before a take starts: the mark buffer at
+   its final size, the word metrics, and — the expensive ones — the two
+   full-frame glitch canvases. Allocating 8 MB twice mid-recording is exactly
+   the kind of thing that buys a GC pause, and it would land inside the clip. */
+function prewarm() {
+  const settled = delayMs + animMs + GLITCH_AFTER;
+  draw(settled - 1);                       // clean frame, sizes the mark buffer
+  draw(settled + GLITCH_LEN * 0.02);       // a slice hit
+  draw(settled + GLITCH_LEN * 0.52);       // a drop hit
+  draw(0);
+}
+function replay() { startedAt = performance.now(); }
+
+/* ---------- controls ---------- */
+const status = document.getElementById('status');
+const panel = document.getElementById('panel');
+
+document.querySelectorAll('#aspect button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#aspect button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    setSize(+b.dataset.w, +b.dataset.h);
+    replay();
+  };
+});
+
+const bind = (id, valId, set) => {
+  const el = document.getElementById(id);
+  el.oninput = () => { document.getElementById(valId).textContent = el.value; set(+el.value); replay(); };
+};
+bind('dur',  'durVal',  v => duration = v);
+bind('anim', 'animVal', v => animMs = v);
+bind('del',  'delVal',  v => delayMs = v);
+
+document.getElementById('replay').onclick = replay;
+document.getElementById('hide').onclick = () => panel.classList.toggle('hidden');
+document.getElementById('png').onclick = () => {
+  const a = document.createElement('a');
+  a.download = `flexyn-soon-${W}x${H}.png`;
+  a.href = cvs.toDataURL('image/png');
+  a.click();
+  status.textContent = 'Saved still.';
+};
+
+const safe = document.getElementById('safe');
+document.getElementById('guides').onclick = () => {
+  safe.hidden = !safe.hidden;
+  document.getElementById('guides').classList.toggle('on', !safe.hidden);
+};
+
+/* Record H.264 in MP4 when Chrome offers it, which it does on macOS. Every
+   phone and every social uploader takes that natively; webm needs a
+   transcode before it can be posted, and MediaRecorder's webm carries no
+   duration in its header, which trips up a lot of editors. */
+let recorder = null;
+const recBtn = document.getElementById('rec');
+recBtn.onclick = () => {
+  if (recorder) { recorder.stop(); return; }
+  prewarm();                      // allocate everything BEFORE the take
+  replay();                       // every take starts on frame zero
+  const mime = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4',
+                'video/webm;codecs=vp9', 'video/webm']
+    .find(m => MediaRecorder.isTypeSupported(m));
+  if (!mime) { status.textContent = 'MediaRecorder unavailable.'; return; }
+  const ext = mime.startsWith('video/mp4') ? 'mp4' : 'webm';
+
+  const chunks = [];
+  recorder = new MediaRecorder(cvs.captureStream(60), { mimeType: mime, videoBitsPerSecond: 12_000_000 });
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: `video/${ext}` });
+    const a = document.createElement('a');
+    a.download = `flexyn-soon-${W}x${H}-${duration}s.${ext}`;
+    a.href = URL.createObjectURL(blob);
+    a.click();
+    status.textContent = `Saved ${(blob.size / 1e6).toFixed(1)} MB ${ext}.`;
+    recBtn.textContent = 'Record .mp4';
+    recBtn.classList.remove('rec');
+    recorder = null;
+  };
+  recorder.start(1000);
+  recBtn.textContent = 'Stop';
+  recBtn.classList.add('rec');
+
+  /* Stop on one exact timer rather than a polling loop — polling every 100ms
+     overshoots by up to a tick, which is how a "4.5s" take came out at 4.62.
+     The recorded file lands ~27ms SHORT of whatever the timer says (the last
+     frame's presentation time, not a flush cost), measured across takes at
+     both 4s and 4.5s, so the timer runs 30ms long to hit the number exactly. */
+  const began = performance.now();
+  setTimeout(() => { if (recorder) recorder.stop(); }, duration * 1000 + 30);
+  const tick = () => {
+    if (!recorder) return;
+    const left = duration - (performance.now() - began) / 1000;
+    if (left <= 0) return;
+    status.textContent = `Recording… ${left.toFixed(1)}s left`;
+    setTimeout(tick, 100);
+  };
+  tick();
+};
+
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 'r') replay();
+  if (k === 'g') document.getElementById('guides').click();
+  if (k === 'h') panel.classList.toggle('hidden');
+});
+
+setSize(1080, 1920);
+
+/* Wait for Leckerli One before the first paint. measureText against a
+   fallback returns different metrics, and the layout is derived from those
+   metrics — starting early lays the stack out for the wrong face and then
+   jumps when the real one lands, which a recording would capture. */
+document.fonts.load('400 100px "Leckerli One"')
+  .catch(() => {})
+  .then(() => { replay(); frame(); });
+</script>
+</body>
+</html>

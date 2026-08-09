@@ -1,0 +1,28 @@
+[build]
+  # index.html is generated from tools/teaser.html — see tools/build.js. Running
+  # it here rather than committing the output keeps the deployed page from
+  # drifting away from the generator it came from.
+  command = "node tools/build.js"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# The page is one file and it is the whole site, so it must never be served
+# stale — a teaser is exactly the kind of page that gets replaced at short
+# notice. Revalidate every load; it is 62 KB and gzips small.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Icons and the OG image are content-stable; the wordmark face is inlined in
+# the HTML rather than living out here, so nothing in assets/ changes often.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
