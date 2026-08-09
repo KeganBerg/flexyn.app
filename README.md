@@ -81,6 +81,7 @@ what that setting is for.
 |---|---|
 | `tools/teaser.html` | The renderer, vendored from `flexyn-marketing/`. Also the MP4 generator — open it in Chrome for the export UI. |
 | `tools/build.js` | Lifts the font and the renderer out of the generator and wraps them in the page shell. |
+| `tools/make-og.html` | Regenerates the link-preview art. Open over a local server, save into `assets/`. |
 | `assets/` | Favicon, apple-touch icon, OG image. |
 | `dist/` | Build output. Generated; not committed. |
 
@@ -102,6 +103,21 @@ are the same file and changes belong upstream first:
 ```bash
 cp ../flexyn-marketing/teaser.html tools/teaser.html && node tools/build.js
 ```
+
+## Link previews
+
+`og:image` is the symbol on the theme's iron slate (`#3F4D5A`), full bleed —
+not a frame of the teaser. It is deliberately flat art rather than a starfield
+still: preview cards get cropped to several different aspect ratios and
+composited onto both light and dark chrome, and a centred mark on a solid
+field survives all of that.
+
+The original apple-touch icon was a downscale of the 1024 app-icon PNG, whose
+rounded tile sits on **opaque white** — its corners sample `(255,255,255)`,
+not transparent, so every preview card and home screen drew white corners.
+Opaque white cannot be composited away, so both images are rebuilt from the
+transparent symbol SVG onto a solid field. Regenerate with `tools/make-og.html`;
+verify with the corner check in that file's header comment.
 
 ## Local preview
 

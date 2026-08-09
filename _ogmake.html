@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>og</title>
+<style>body{margin:0;background:#111;color:#eee;font:12px system-ui}img{display:block;margin:8px;max-width:600px;border:1px solid #444}</style>
+<div id="out"></div>
+<script>
+/* Link-preview art: the symbol on the theme's iron slate, full bleed.
+   The old apple-touch-icon came from a PNG whose tile sat on OPAQUE WHITE
+   (sampled 255,255,255 in the corners), so every rounded corner showed as
+   white against a preview card. Compositing over grey cannot fix opaque
+   white, so both images are rebuilt from the transparent symbol SVG onto a
+   solid #3F4D5A field — no tile edge, nothing to anti-alias against white. */
+const GREY = '#3F4D5A';
+
+function loadSVG(url) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = () => rej(new Error('load ' + url));
+    img.src = url;
+  });
+}
+
+async function make(w, h, symbolFrac, name, type, quality) {
+  const img = await loadSVG('/assets/icon.svg');
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.fillStyle = GREY;
+  x.fillRect(0, 0, w, h);
+
+  // Scale off the SHORT side so the symbol keeps the same presence whether the
+  // frame is a 1.91:1 card or a square icon.
+  const short = Math.min(w, h);
+  const ar = img.width / img.height;
+  const sh = short * symbolFrac;
+  const sw = sh * ar;
+  x.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
+
+  const blob = await new Promise(r => c.toBlob(r, type, quality));
+  const res = await fetch('http://localhost:4322/upload?name=' + name, { method: 'POST', body: blob });
+  const out = await res.json();
+
+  const el = document.createElement('div');
+  el.innerHTML = `<img src="${c.toDataURL('image/png')}" style="width:${Math.min(600,w)}px">
+                  <span>${name} — ${w}x${h}, ${out.bytes} bytes</span>`;
+  document.getElementById('out').appendChild(el);
+  return { name, w, h, bytes: out.bytes };
+}
+
+(async () => {
+  const r = [];
+  r.push(await make(1200, 630, 0.58, 'og.jpg', 'image/jpeg', 0.92));
+  r.push(await make(180, 180, 0.62, 'apple-touch-icon.png', 'image/png'));
+  r.push(await make(512, 512, 0.62, 'icon-512.png', 'image/png'));
+  window.__RESULT = r;
+  document.title = 'done';
+})().catch(e => { window.__RESULT = { error: e.message }; document.title = 'done'; });
+</script>

@@ -154,6 +154,7 @@ const page = `<!doctype html>
 <meta name="theme-color" content="#070a10">
 <link rel="canonical" href="https://flexyn.app/">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
