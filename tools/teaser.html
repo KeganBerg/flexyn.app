@@ -499,6 +499,45 @@ const PULSE_LEAD = 650;
    the faint warmth that keeps the mark from looking pasted onto the sky. */
 let igniteBloom = true;
 
+/* Multiplier on the lockup's size, applied on top of the aspect ramp in
+   draw(). 1 is the clip and the page; the ramp already answers "how big for
+   this aspect" correctly for anything you actually watch.
+
+   It exists for stills that are looked at at a THUMBNAIL size rather than at
+   their own. A link-preview card is a 1.91:1 frame, so the ramp gives it the
+   desktop answer — ~36% of frame height, read from three feet back — and then
+   a chat client draws it 380px wide in a bubble. The group has to be sized for
+   where it is actually looked at, and nothing else about the frame changes. */
+let lockScale = 1;
+
+/* What the lockup contains. 'full' is the clip — mark, wordmark, SOON.
+
+   'word' drops SOON. On the page that word is the payload and it earns its
+   beat by ARRIVING; a still has no arrival, so it degrades into a caption
+   under the logo — and preview cards already carry a title and a domain
+   underneath, which is a second place the same thing gets said.
+
+   'mark' drops the wordmark too, which is what a SQUARE frame wants: an app
+   icon or a favicon is rendered at 60–180px, where the wordmark is a smear.
+   Dropping it lets the mark take the space it needs to survive the downscale.
+
+   Each step also RECENTRES — see groupH in draw(). */
+let lockup = 'full';
+
+/* Hand-placed bright stars, drawn with the same glint sprite as the field's
+   own shiners and in the same pass, so they sit BEHIND the mark and take the
+   vignette like everything else.
+
+   Empty on the page, where the procedural field is doing its job. It exists
+   because that field is authored in frame-relative terms — star radii run
+   0.05%–0.24% of the width — and at ICON size its entire dynamic range lands
+   inside one pixel. A 180px tile renders the same sky as a 1080px phone and
+   gets grey noise. Three placed stars put the sky back.
+
+   `x`/`y` are fractions of the frame, `s` of its short side, `a` is peak
+   alpha, `ph` offsets the twinkle so they do not breathe in unison. */
+let starAccents = [];
+
 // [start, end, style] as fractions of GLITCH_LEN. The gaps are the point.
 const HITS = [
   [0.00, 0.085, 'slice'],
@@ -634,6 +673,16 @@ function draw(elapsedMs) {
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
     }
   }
+
+  /* Placed stars, on the field's own pulse curve but shallower: these are
+     composition, not weather, and a still has to land within a predictable
+     fraction of its nominal size whatever phase the clock is at. */
+  for (const a of starAccents) {
+    const pulse = Math.pow(0.5 + 0.5 * Math.sin(secs * 1.9 + a.ph), 3.2);
+    const size = short * a.s * (0.90 + 0.35 * pulse);
+    ctx.globalAlpha = Math.min(1, a.a * (0.70 + 0.30 * pulse));
+    ctx.drawImage(glint, a.x * W - size / 2, a.y * H - size / 2, size, size);
+  }
   ctx.globalAlpha = 1;
 
   /* Composition — mark, wordmark, "SOON", centred on the frame as one
@@ -675,7 +724,8 @@ function draw(elapsedMs) {
      wants the same answer, and 0.58 of the short-side ratio is it — ~36% of
      frame height whether the window is 4:3 or ultrawide. */
   const t      = Math.min(1, Math.max(0, (W / H - 0.8) / 0.4));
-  const LOCK   = 1 - 0.42 * (t * t * (3 - 2 * t));   // smoothstep: no kink at either end
+  const LOCK   = (1 - 0.42 * (t * t * (3 - 2 * t)))  // smoothstep: no kink at either end
+               * lockScale;                          // 1 everywhere but the stills
   const inkH   = short * 0.276 * LOCK;
   const unit   = inkH / FLAME_BB.height;
   const markH  = VB.h * unit;
@@ -700,7 +750,12 @@ function draw(elapsedMs) {
   const wAsc  = wordMetrics.asc;
   const wordH = wordMetrics.h;
 
-  const groupH = inkH + gapA + wordH + gapB + fs;
+  /* Measured over what is actually DRAWN, so a shortened lockup recentres
+     instead of leaving the mark sitting high against the space where the rest
+     of the stack would have been. */
+  const groupH = lockup === 'mark' ? inkH
+               : lockup === 'word' ? inkH + gapA + wordH
+               :                     inkH + gapA + wordH + gapB + fs;
   const top    = H / 2 - groupH / 2;
   const markCy = top + inkH / 2 - inkOff;
   const wordBaseline = top + inkH + gapA + wAsc;
@@ -729,49 +784,53 @@ function draw(elapsedMs) {
 
   drawMark(p, q, unit, cx, markCy);
 
-  /* "Flexyn" writes on L→R alongside the flame, on the same flx-draw
-     timing — that pairing is straight out of the splash, where the
-     wordmark's reveal mask and the mark's share one keyframe set. */
-  const drawWipe = 1 - kf(p, KF_DRAW);
-  ctx.save();
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'alphabetic';
-  ctx.font = `400 ${wordSize}px "Leckerli One", cursive`;
-  const wHalf = wordMetrics.width / 2 + wordSize * 0.2;
-  ctx.beginPath();
-  ctx.rect(cx - wHalf, wordBaseline - wordSize * 1.6, wHalf * 2 * drawWipe, wordSize * 2.6);
-  ctx.clip();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillText('Flexyn', cx, wordBaseline);
-  ctx.restore();
+  if (lockup !== 'mark') {
+    /* "Flexyn" writes on L→R alongside the flame, on the same flx-draw
+       timing — that pairing is straight out of the splash, where the
+       wordmark's reveal mask and the mark's share one keyframe set. */
+    const drawWipe = 1 - kf(p, KF_DRAW);
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `400 ${wordSize}px "Leckerli One", cursive`;
+    const wHalf = wordMetrics.width / 2 + wordSize * 0.2;
+    ctx.beginPath();
+    ctx.rect(cx - wHalf, wordBaseline - wordSize * 1.6, wHalf * 2 * drawWipe, wordSize * 2.6);
+    ctx.clip();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('Flexyn', cx, wordBaseline);
+    ctx.restore();
+  }
 
-  /* "SOON" arrives AFTER the burst rather than with the draw. With three
-     elements revealing at once the beat gets muddy; holding it back makes
-     the mark ignite first and the word land as the punchline. It wipes AND
-     fades — the fade runs a touch longer than the wipe so the word settles
-     in rather than snapping on at the end of the reveal. */
-  ctx.save();
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = '200 ' + fs + 'px "Helvetica Neue", Helvetica, Inter, Arial, sans-serif';
-  if ('letterSpacing' in ctx) ctx.letterSpacing = (fs * 0.30).toFixed(2) + 'px';
-  const m = ctx.measureText('SOON');
-  const halfW = m.width / 2 + fs * 0.6;
-  const soonWipe  = 1 - kf(p, KF_SOON_W);
-  const soonAlpha = kf(p, KF_SOON_A);
-  ctx.beginPath();
-  ctx.rect(cx - halfW, textY - fs, halfW * 2 * soonWipe, fs * 2);
-  ctx.clip();
-  // Letter-spacing pads the right of the final glyph; nudge back half a
-  // space so the word reads centred under the mark.
-  const sp = ('letterSpacing' in ctx) ? fs * 0.15 : 0;
-  ctx.globalAlpha = Math.min(1, soonAlpha);
-  ctx.fillStyle = 'rgba(232,236,242,0.94)';
-  ctx.shadowColor = 'rgba(150,180,220,0.28)';
-  ctx.shadowBlur = fs * 0.5;
-  ctx.fillText('SOON', cx + sp, textY);
-  ctx.restore();
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  if (lockup === 'full') {
+    /* "SOON" arrives AFTER the burst rather than with the draw. With three
+       elements revealing at once the beat gets muddy; holding it back makes
+       the mark ignite first and the word land as the punchline. It wipes AND
+       fades — the fade runs a touch longer than the wipe so the word settles
+       in rather than snapping on at the end of the reveal. */
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '200 ' + fs + 'px "Helvetica Neue", Helvetica, Inter, Arial, sans-serif';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (fs * 0.30).toFixed(2) + 'px';
+    const m = ctx.measureText('SOON');
+    const halfW = m.width / 2 + fs * 0.6;
+    const soonWipe  = 1 - kf(p, KF_SOON_W);
+    const soonAlpha = kf(p, KF_SOON_A);
+    ctx.beginPath();
+    ctx.rect(cx - halfW, textY - fs, halfW * 2 * soonWipe, fs * 2);
+    ctx.clip();
+    // Letter-spacing pads the right of the final glyph; nudge back half a
+    // space so the word reads centred under the mark.
+    const sp = ('letterSpacing' in ctx) ? fs * 0.15 : 0;
+    ctx.globalAlpha = Math.min(1, soonAlpha);
+    ctx.fillStyle = 'rgba(232,236,242,0.94)';
+    ctx.shadowColor = 'rgba(150,180,220,0.28)';
+    ctx.shadowBlur = fs * 0.5;
+    ctx.fillText('SOON', cx + sp, textY);
+    ctx.restore();
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  }
 
   // Vignette last.
   ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);

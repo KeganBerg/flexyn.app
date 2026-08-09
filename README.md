@@ -80,8 +80,9 @@ what that setting is for.
 | path | what |
 |---|---|
 | `tools/teaser.html` | The renderer, vendored from `flexyn-marketing/`. Also the MP4 generator — open it in Chrome for the export UI. |
-| `tools/build.js` | Lifts the font and the renderer out of the generator and wraps them in the page shell. |
-| `tools/make-og.html` | Regenerates the link-preview art. Open over a local server, save into `assets/`. |
+| `tools/renderer.js` | The splice. Lifts the font and the renderer body out of the generator; both builders below go through it. |
+| `tools/build.js` | Wraps that in the page shell. |
+| `tools/make-og.js` | Wraps it in a still renderer and writes the link-preview art into `assets/`. |
 | `assets/` | Favicon, apple-touch icon, OG image. |
 | `dist/` | Build output. Generated; not committed. |
 
@@ -106,18 +107,79 @@ cp ../flexyn-marketing/teaser.html tools/teaser.html && node tools/build.js
 
 ## Link previews
 
-`og:image` is the symbol on the theme's iron slate (`#3F4D5A`), full bleed —
-not a frame of the teaser. It is deliberately flat art rather than a starfield
-still: preview cards get cropped to several different aspect ratios and
-composited onto both light and dark chrome, and a centred mark on a solid
-field survives all of that.
+The card **is the page**. `assets/og.jpg` is a frame rendered by this
+renderer — same starfield, same mark, same lockup — not separate art that
+approximates it. Most people meet flexyn.app as a card in a chat and never
+open it, so the card is the product, and anything drawn alongside the page
+rather than out of it drifts from the page on the first edit.
+
+```bash
+node tools/make-og.js     # then open the URL it prints; it writes assets/
+```
+
+That is a server, not a page you save out of: it builds a document around the
+spliced renderer, serves it, and takes the finished bitmaps back over `POST`.
+The renderer needs a canvas, a webfont and `getBBox()`, so it cannot run in
+node, and the splice is the same one `build.js` uses — see `tools/renderer.js`.
+
+### Which frame
+
+Not the settled one. The shimmer: the mark fully drawn, `Flexyn` and `SOON`
+both in, and the two sparkles at full size off the flame's shoulder. Solving
+the page's 3s cycle for `q = 0.70` puts that at **4220 ms**, which also sits
+~1.4s clear of the burst window — a torn frame is a great 12th of a second
+and a terrible still. The arithmetic is in `make-og.js`.
+
+### What the stills change about the page
+
+Three seams on the renderer, all inert on the page:
+
+| seam | why |
+|---|---|
+| `lockScale` | The aspect ramp sizes the lockup for a frame you look at at its own size. A card is looked at ~380pt wide in a bubble, so `1.62` brings the group from 36% to ~47% of frame height. |
+| `lockup` | `'word'` drops `SOON`, `'mark'` drops the wordmark too. Each step recentres on what is actually drawn. |
+| `starAccents` | Hand-placed bright stars, drawn in the field's own pass so they sit behind the mark and take the vignette. |
+
+| file | frame | lockup | accents |
+|---|---|---|---|
+| `og.jpg` | 1200×630 | mark + `Flexyn` | — |
+| `icon-512.png` | 512² | mark | 3 |
+| `apple-touch-icon.png` | 180² | mark | 3 |
+
+**`SOON` is off the card.** On the page that word works by *arriving* — it
+wipes in after the burst and lands as the punchline. A still has no arrival,
+so it degrades into a caption, and every client that draws a preview card
+already puts a title and a domain directly under the art.
+
+**The icons get placed stars** because the procedural field is authored in
+frame-relative terms — star radii run 0.05%–0.24% of the width — so its entire
+dynamic range lands inside one pixel at icon size. A 180px tile renders the
+same sky as a 1080px phone and gets grey noise for it. Three placed stars,
+asymmetric, clear of both the mark and the flame's own gold sparkles.
+
+`assets/icon.svg` is not in that list and stays the bare transparent symbol.
+It is the tab favicon, drawn at 16–32px against chrome that is light on some
+machines and dark on others: a starfield at that size is mud, and the flame's
+orange holds against both.
+
+Everything renders at 2–4× and comes down in halving steps. Canvas will not
+antialias the mask stroke or the wordmark's hairlines at output size, and one
+4× `drawImage` drops every other row of a 1px star.
+
+The original objection to a starfield still was that preview cards get cropped
+and recomposited. They do, and the composition is built for it: the lockup
+sits well inside the middle square, so a client that centre-crops to a
+thumbnail cuts sky and nothing else. Verified against iMessage, a 180² centre
+crop, a Slack unfurl and a masked home-screen tile.
+
+### Corners must be opaque
 
 The original apple-touch icon was a downscale of the 1024 app-icon PNG, whose
 rounded tile sits on **opaque white** — its corners sample `(255,255,255)`,
 not transparent, so every preview card and home screen drew white corners.
-Opaque white cannot be composited away, so both images are rebuilt from the
-transparent symbol SVG onto a solid field. Regenerate with `tools/make-og.html`;
-verify with the corner check in that file's header comment.
+Opaque white cannot be composited away. These are full-bleed sky with no tile
+and no corner radius (iOS masks the home-screen icon itself), and `make-og.js`
+samples all four corners of every output and reports them.
 
 ## Local preview
 

@@ -18,15 +18,12 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { ROOT, font, renderer, RIG } = require('./renderer');
 
-const ROOT = path.join(__dirname, '..');
-const SRC = path.join(ROOT, 'tools', 'teaser.html');
 /* Deploys out of dist/ rather than the repo root so that the generator, this
    script and the README are not themselves served from flexyn.app. */
 const DIST = path.join(ROOT, 'dist');
 const OUT = path.join(DIST, 'index.html');
-
-const src = fs.readFileSync(SRC, 'utf8');
 
 /* og:image has to be an ABSOLUTE url — scrapers do not resolve relative ones.
    Hardcoding https://flexyn.app breaks every preview until the domain is
@@ -36,34 +33,11 @@ const src = fs.readFileSync(SRC, 'utf8');
    follows the site from *.netlify.app to flexyn.app on its own. */
 const SITE = (process.env.URL || 'https://flexyn.app').replace(/\/$/, '');
 
-function cut(re, what) {
-  const m = src.match(re);
-  if (!m) {
-    console.error(`build: could not find ${what} in tools/teaser.html.`);
-    console.error('The generator has drifted. Fix the pattern in tools/build.js.');
-    process.exit(1);
-  }
-  return m;
-}
-
-// The wordmark face, base64'd. Kept inline: the layout is derived from
-// measureText, so a late-arriving webfont would lay the stack out against the
-// fallback and then jump — on a page whose entire content is that stack.
-const font = cut(/@font-face\s*\{[\s\S]*?\n  \}/, '@font-face block')[0];
-
-// Everything from the top of the generator's script down to its control panel.
-const renderer = cut(
-  /<script>\n([\s\S]*?)\n\/\* -+ controls -+ \*\//,
-  'renderer body (script start → controls section)'
-)[1];
-
-for (const needed of ['function draw(', 'function setSize(', 'function frame(',
-                      'function replay(', 'let glitchPeriod']) {
-  if (!renderer.includes(needed)) {
-    console.error(`build: renderer slice is missing "${needed}" — check the cut boundaries.`);
-    process.exit(1);
-  }
-}
+/* Shared by og:image:alt, twitter:image:alt and the noscript fallback, because
+   they describe the same picture and assets/og.jpg is now a still OF THIS PAGE
+   — see tools/make-og.js. It is the only description a screen reader gets of
+   what everyone else is looking at. */
+const OG_ALT = 'The Flexyn flame, lit orange on a field of stars, above the word Flexyn.';
 
 const boot = `
 /* ------------------------------------------------------------------ *
@@ -170,12 +144,15 @@ const page = `<!doctype html>
 <meta property="og:title" content="Flexyn">
 <meta property="og:description" content="Soon.">
 <meta property="og:image" content="${SITE}/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${OG_ALT}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flexyn">
 <meta name="twitter:description" content="Soon.">
 <meta name="twitter:image" content="${SITE}/assets/og.jpg">
+<meta name="twitter:image:alt" content="${OG_ALT}">
 
 <style>
   /* GENERATED FILE — edit tools/teaser.html or tools/build.js, then run
@@ -194,12 +171,6 @@ ${font}
      which is what keeps mobile URL-bar show/hide from resizing the canvas. */
   canvas#c { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
 
-  /* Measurement rig — the reveal stroke-dashes a mask path and needs its true
-     length, and the sparkles rotate about their own bbox centre. Canvas
-     exposes neither, so a hidden SVG does the geometry. Not display:none:
-     Firefox will not return getBBox() on an undisplayed element. */
-  #rig { position: absolute; width: 0; height: 0; overflow: hidden; }
-
   /* The page's only real text. The mark is a canvas, so this is what a screen
      reader and a crawler get. */
   .sr-only {
@@ -216,14 +187,9 @@ ${font}
 
 <canvas id="c"></canvas>
 
-<noscript><img src="/assets/og.jpg" alt="Flexyn — coming soon"></noscript>
+<noscript><img src="/assets/og.jpg" alt="${OG_ALT}"></noscript>
 
-<svg id="rig" viewBox="24 10 52 66" aria-hidden="true" focusable="false">
-  <path id="rigMask"  d=""></path>
-  <path id="rigFlame" d=""></path>
-  <path id="rigSp1"   d=""></path>
-  <path id="rigSp2"   d=""></path>
-</svg>
+${RIG}
 
 <script>
 ${renderer}
